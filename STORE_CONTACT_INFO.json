@@ -4,7 +4,6 @@
     {
       "parameters": {
         "formTitle": "Contact Form",
-        "formDescription": "Please fill in your contact information.",
         "formFields": {
           "values": [
             {
@@ -17,12 +16,13 @@
               "fieldLabel": "Message"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "1",
       "name": "On form submission",
       "type": "n8n-nodes-base.formTrigger",
-      "typeVersion": 1,
+      "typeVersion": 2.2,
       "position": [
         250,
         300
@@ -53,6 +53,7 @@
     },
     {
       "parameters": {
+        "sendTo": "={{ $('On form submission').item.json['Email'] }}",
         "resource": "message",
         "operation": "send"
       },
@@ -77,21 +78,16 @@
           }
         ]
       ]
-    },
-    "Append or update row in sheet": {
-      "main": [
-        [
-          {
-            "node": "Send a message",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
     }
   },
   "active": false,
   "settings": {
     "executionOrder": "v1"
-  }
+  },
+  "versionId": "e9A18xuFWwkQxw7J",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "e9A18xuFWwkQxw7J",
+  "tags": []
 }
