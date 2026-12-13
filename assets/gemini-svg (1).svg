@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#131923" />
+    </linearGradient>
+
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#21262d" />
+    </pattern>
+
+    <filter id="glowCoral" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowGreen" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .subtitle { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .node-title { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .node-sub { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #8b949e; }
+      .label { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .val { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #e6edf3; }
+      .pill-text { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #ffffff; }
+      .step-text { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+
+      @keyframes pulseLive {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.85); }
+      }
+      .live-dot { transform-origin: 792px 34px; animation: pulseLive 2s infinite ease-in-out; }
+
+      /* Stage 1: Form Submit Pulse (0% - 22%) */
+      @keyframes card1Active {
+        0%, 100% { stroke: #30363d; }
+        5%, 22% { stroke: #ff6d5a; }
+      }
+      .node1-box { animation: card1Active 8s infinite ease-in-out; }
+
+      @keyframes btnClick {
+        0%, 10%, 24%, 100% { fill: #ff6d5a; }
+        15%, 20% { fill: #ff8f80; }
+      }
+      .submit-btn { animation: btnClick 8s infinite ease-in-out; }
+
+      /* Packet 1: Node 1 -&gt; Node 2 (20% - 36%) */
+      @keyframes packet1Move {
+        0%, 19% { opacity: 0; transform: translateX(0px); }
+        22% { opacity: 1; transform: translateX(0px); }
+        34% { opacity: 1; transform: translateX(54px); }
+        37%, 100% { opacity: 0; transform: translateX(54px); }
+      }
+      .packet1 { animation: packet1Move 8s infinite ease-in-out; }
+
+      /* Stage 2: Google Sheets Row Upsert (35% - 58%) */
+      @keyframes card2Active {
+        0%, 34%, 60%, 100% { stroke: #30363d; }
+        37%, 56% { stroke: #34a853; }
+      }
+      .node2-box { animation: card2Active 8s infinite ease-in-out; }
+
+      @keyframes rowAppear {
+        0%, 36% { opacity: 0.15; }
+        42%, 92% { opacity: 1; }
+        98%, 100% { opacity: 0.15; }
+      }
+      .new-row { animation: rowAppear 8s infinite ease-in-out; }
+
+      @keyframes rowHighlight {
+        0%, 36%, 56%, 100% { fill: #161b22; }
+        42%, 50% { fill: #153622; }
+      }
+      .new-row-bg { animation: rowHighlight 8s infinite ease-in-out; }
+
+      /* Packet 2: Node 2 -&gt; Node 3 (56% - 72%) */
+      @keyframes packet2Move {
+        0%, 55% { opacity: 0; transform: translateX(0px); }
+        58% { opacity: 1; transform: translateX(0px); }
+        70% { opacity: 1; transform: translateX(55px); }
+        73%, 100% { opacity: 0; transform: translateX(55px); }
+      }
+      .packet2 { animation: packet2Move 8s infinite ease-in-out; }
+
+      /* Stage 3: Gmail Dispatch (70% - 95%) */
+      @keyframes card3Active {
+        0%, 69%, 96%, 100% { stroke: #30363d; }
+        72%, 93% { stroke: #ea4335; }
+      }
+      .node3-box { animation: card3Active 8s infinite ease-in-out; }
+
+      @keyframes mailReveal {
+        0%, 70% { opacity: 0.2; }
+        76%, 93% { opacity: 1; }
+        98%, 100% { opacity: 0.2; }
+      }
+      .mail-status { animation: mailReveal 8s infinite ease-in-out; }
+
+      /* Bottom Timeline Progress */
+      @keyframes progressFill {
+        0% { width: 0px; }
+        20% { width: 220px; }
+        45% { width: 520px; }
+        78%, 94% { width: 880px; }
+        100% { width: 0px; }
+      }
+      .progress-bar { animation: progressFill 8s infinite ease-in-out; }
+    </style>
+  </defs>
+
+  
+  <rect width="960" height="440" rx="14" fill="url(#bgGrad)" />
+  <rect width="960" height="440" rx="14" fill="url(#dotGrid)" />
+  <rect x="1" y="1" width="958" height="438" rx="13" fill="none" stroke="#30363d" stroke-width="1.5" />
+
+  
+  <text x="28" y="34" class="title">STORE CONTACT INFO — n8n Automation Pipeline</text>
+  <text x="28" y="54" class="subtitle">Captures Contact Form leads, syncs rows in Google Sheets, and dispatches instant Gmail confirmations</text>
+
+  
+  <rect x="774" y="20" width="158" height="28" rx="14" fill="#161b22" stroke="#2ea043" stroke-width="1" />
+  <circle cx="792" cy="34" r="4.5" fill="#3fb950" class="live-dot" />
+  <text x="805" y="38" class="pill-text" fill="#3fb950">WORKFLOW ACTIVE</text>
+
+  
+  <g>
+    <rect x="28" y="88" width="265" height="260" rx="12" fill="#161b22" stroke="#30363d" stroke-width="2" class="node1-box" />
+    <path d="M 28 100 Q 28 88 40 88 L 281 88 Q 293 88 293 100 L 293 104 L 28 104 Z" fill="#ff6d5a" />
+
+    
+    <rect x="44" y="116" width="32" height="32" rx="8" fill="#2b1918" stroke="#ff6d5a" stroke-width="1.2" />
+    <text x="54" y="137" class="node-title" fill="#ff6d5a">1</text>
+    <text x="86" y="130" class="node-title">On form submission</text>
+    <text x="86" y="145" class="node-sub">n8n Form Trigger v2.2</text>
+
+    
+    <rect x="44" y="160" width="233" height="172" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+    <text x="56" y="178" class="label">Name</text>
+    <rect x="56" y="183" width="209" height="22" rx="4" fill="#161b22" stroke="#30363d" />
+    <text x="64" y="198" class="val">Alex Rivera</text>
+
+    <text x="56" y="220" class="label">Email</text>
+    <rect x="56" y="225" width="209" height="22" rx="4" fill="#161b22" stroke="#30363d" />
+    <text x="64" y="240" class="val">alex@example.com</text>
+
+    <text x="56" y="262" class="label">Message</text>
+    <rect x="56" y="267" width="209" height="22" rx="4" fill="#161b22" stroke="#30363d" />
+    <text x="64" y="282" class="val">Project inquiry...</text>
+
+    <rect x="56" y="298" width="209" height="24" rx="5" fill="#ff6d5a" class="submit-btn" />
+    <text x="115" y="314" class="pill-text">Submit Form →</text>
+  </g>
+
+  
+  <line x1="293" y1="218" x2="347" y2="218" stroke="#30363d" stroke-width="2.5" stroke-dasharray="5,4" />
+  <circle cx="293" cy="218" r="4" fill="#8b949e" />
+  <circle cx="347" cy="218" r="4" fill="#8b949e" />
+  <circle cx="293" cy="218" r="6" fill="#ff6d5a" filter="url(#glowCoral)" class="packet1" />
+
+  
+  <g>
+    <rect x="347" y="88" width="265" height="260" rx="12" fill="#161b22" stroke="#30363d" stroke-width="2" class="node2-box" />
+    <path d="M 347 100 Q 347 88 359 88 L 600 88 Q 612 88 612 100 L 612 104 L 347 104 Z" fill="#34a853" />
+
+    
+    <rect x="363" y="116" width="32" height="32" rx="8" fill="#13291b" stroke="#34a853" stroke-width="1.2" />
+    <text x="374" y="137" class="node-title" fill="#34a853">2</text>
+    <text x="405" y="130" class="node-title">Append or update row</text>
+    <text x="405" y="145" class="node-sub">Google Sheets v4</text>
+
+    
+    <rect x="363" y="160" width="233" height="172" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+    <text x="375" y="179" class="label">Operation: appendOrUpdate</text>
+
+    
+    <rect x="373" y="190" width="213" height="24" rx="4" fill="#1f2937" />
+    <text x="381" y="206" class="label" fill="#f0f6fc">Name</text>
+    <text x="448" y="206" class="label" fill="#f0f6fc">Email</text>
+    <text x="538" y="206" class="label" fill="#f0f6fc">Status</text>
+
+    
+    <rect x="373" y="220" width="213" height="26" rx="4" fill="#161b22" stroke="#21262d" />
+    <text x="381" y="237" class="node-sub">Maya Lin</text>
+    <text x="448" y="237" class="node-sub">maya@co.io</text>
+    <text x="538" y="237" class="node-sub">Logged</text>
+
+    
+    <g class="new-row">
+      <rect x="373" y="252" width="213" height="28" rx="4" fill="#161b22" stroke="#34a853" stroke-width="1.2" class="new-row-bg" />
+      <text x="381" y="270" class="val">Alex R.</text>
+      <text x="448" y="270" class="val">alex@ex..</text>
+      <text x="538" y="270" class="val" fill="#3fb950">Synced ✓</text>
+    </g>
+
+    <text x="375" y="303" class="node-sub">• Deduplicates by Email</text>
+    <text x="375" y="320" class="node-sub">• Appends new contact rows</text>
+  </g>
+
+  
+  <line x1="612" y1="218" x2="667" y2="218" stroke="#30363d" stroke-width="2.5" stroke-dasharray="5,4" />
+  <circle cx="612" cy="218" r="4" fill="#8b949e" />
+  <circle cx="667" cy="218" r="4" fill="#8b949e" />
+  <circle cx="612" cy="218" r="6" fill="#34a853" filter="url(#glowGreen)" class="packet2" />
+
+  
+  <g>
+    <rect x="667" y="88" width="265" height="260" rx="12" fill="#161b22" stroke="#30363d" stroke-width="2" class="node3-box" />
+    <path d="M 667 100 Q 667 88 679 88 L 920 88 Q 932 88 932 100 L 932 104 L 667 104 Z" fill="#ea4335" />
+
+    
+    <rect x="683" y="116" width="32" height="32" rx="8" fill="#2c1618" stroke="#ea4335" stroke-width="1.2" />
+    <text x="694" y="137" class="node-title" fill="#ea4335">3</text>
+    <text x="725" y="130" class="node-title">Send a message</text>
+    <text x="725" y="145" class="node-sub">Gmail OAuth2 v2</text>
+
+    
+    <rect x="683" y="160" width="233" height="172" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+
+    <text x="695" y="182" class="label">Recipient Expression</text>
+    <rect x="695" y="188" width="209" height="24" rx="4" fill="#161b22" stroke="#30363d" />
+    <text x="702" y="204" class="node-sub" fill="#79c0ff">{{ $('On form...').json.Email }}</text>
+
+    <text x="695" y="229" class="label">Resolved To</text>
+    <text x="695" y="245" class="val">alex@example.com</text>
+
+    <text x="695" y="266" class="label">Automated Confirmation</text>
+    <text x="695" y="282" class="node-sub">"Thanks Alex, we got your msg!"</text>
+
+    <g class="mail-status">
+      <rect x="695" y="295" width="209" height="26" rx="5" fill="#1b3326" stroke="#2ea043" />
+      <text x="742" y="312" class="pill-text" fill="#3fb950">Email Dispatched ✓</text>
+    </g>
+  </g>
+
+  
+  <rect x="28" y="366" width="904" height="52" rx="10" fill="#161b22" stroke="#30363d" />
+  <rect x="40" y="378" width="880" height="6" rx="3" fill="#21262d" />
+  <rect x="40" y="378" width="0" height="6" rx="3" fill="#ff6d5a" class="progress-bar" />
+
+  <text x="40" y="405" class="step-text">01. Form Payload Captured</text>
+  <text x="295" y="405" class="step-text">02. Row Appended / Updated in Sheet</text>
+  <text x="585" y="405" class="step-text">03. Confirmation Sent via Gmail</text>
+  <text x="828" y="405" class="step-text" fill="#3fb950">~1.2s End-to-End</text>
+</svg>
