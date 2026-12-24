@@ -1,0 +1,32 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*credentials*.json
+*secret*.json
+*.pem
+*.key
+
+# Local n8n runtime & database files
+.n8n/
+n8n_data/
+*.sqlite
+*.sqlite-journal
+
+# Logs & temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
